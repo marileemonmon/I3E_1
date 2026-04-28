@@ -1,7 +1,9 @@
+using Mono.Cecil.Cil;
 using UnityEngine;
 
 public class my_first_script : MonoBehaviour
 {
+    float move =0.01f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,10 +20,11 @@ public class my_first_script : MonoBehaviour
           object in the opposite direction.
           Task 3: Research about Rotations in Unity and perform Tasks 1 and 2 for rotation 
           as well.*/
-        var move =0.01f;
-        if (transform.position.x>5f) move = -0.1f
-        if (transform.position.x <-5f) move=0.1f
-        transform.Rotate
+        
+        transform.position += new Vector3 (move, 0f, 0f);
+        if (transform.position.x>5f ) move = -0.01f;
+        if (transform.position.x <-5f) move= 0.01f;
+        transform.Rotate(1, move, 0);
     }
 
 }
